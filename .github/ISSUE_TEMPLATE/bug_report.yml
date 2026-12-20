@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a problem with the online menu, installer or session
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Please include the host/client role, your setup and any logs.
+        Do not paste game files or personal information.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what actually happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include which menu buttons were used and whether you were hosting or joining.
+      placeholder: |
+        1. Press F2
+        2. Choose CREATE ROOM
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Online menu / UI
+        - Installer
+        - Joining / room discovery
+        - Start game / session launch
+        - In-game desync or disconnect
+        - Build / compile
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Linux or WSL? Distro, GPU, upstream commit/version, number of players.
+      placeholder: WSL2 Ubuntu 24.04, GTX 1060, upstream netplay 296644e, 2 players
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant output from the terminal, especially with USF_NETDBG=1 or USF_LOG=1.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran `sh scripts/install.sh --check` on my upstream checkout.
+        - label: I am using my own legal copy of Rayman Origins.
+          required: true

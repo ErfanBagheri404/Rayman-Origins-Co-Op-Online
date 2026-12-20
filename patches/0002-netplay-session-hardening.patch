@@ -1,0 +1,162 @@
+diff --git a/runtime/src/netplay_session.c b/runtime/src/netplay_session.c
+index ab1c5ce..a4ed9ca 100644
+--- a/runtime/src/netplay_session.c
++++ b/runtime/src/netplay_session.c
+@@ -63,6 +63,8 @@ static double st_wait_sum, st_wait_max, st_rtt_sum, st_rtt_max, st_bar_sum, st_b
+ static uint32_t st_frames, st_stalled, st_rtts, st_bar_timeouts;
+ static int st_lead_min = 1 << 30;
+ static uint64_t now_us(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (uint64_t)t.tv_sec * 1000000ull + (uint64_t)t.tv_nsec / 1000ull; }
++static uint64_t udp_last_send;                   /* when the inputs last went out over UDP (us) */
++#define UDP_GAP_US 12000ull                     /* at most ~83 input packets a second: an unpaced or stalled game must not flood */
+ 
+ static int net_on;                              /* a session is running */
+ static int is_host, me, nplayers, delay;
+@@ -79,6 +81,8 @@ static Buf rx[MAXP];
+  * has not acknowledged yet, so a lost packet costs nothing. Over TCP a lost segment held everything behind it until
+  * its retransmission (200 ms and more with so little traffic): on two phones on Wi-Fi with 5% loss that was 19 fps. */
+ #define UMAGIC 0x55504E52u
++static int ndbg = -1;
++#define DBG(...) do { if (ndbg < 0) ndbg = getenv("USF_NETDBG") != NULL; if (ndbg) fprintf(stderr, __VA_ARGS__); } while (0)
+ #define UMAX 48
+ enum { U_INPUT = 1, U_PING, U_PONG };
+ typedef struct { uint32_t magic; uint8_t kind, slot, n, zero; uint32_t first; uint32_t ack[MAXP]; uint64_t us; NetPad pads[UMAX]; } UPkt;
+@@ -395,8 +399,10 @@ void net_init(void) {
+     for (int s = 0; s < nplayers; s++) have[s] = (uint32_t)delay;   /* frames 0..delay-1: nobody presses anything */
+     for (int s = 0; s < MAXP; s++) if (fds[s] >= 0) fcntl(fds[s], F_SETFL, fcntl(fds[s], F_GETFL) | O_NONBLOCK);
+     if (udp >= 0) fcntl(udp, F_SETFL, fcntl(udp, F_GETFL) | O_NONBLOCK);
++    if (udp >= 0) { int sz = 4 << 20; setsockopt(udp, SOL_SOCKET, SO_RCVBUF, &sz, sizeof sz); }
+     for (int p = 0; p < MAXP; p++) for (int q = 0; q < MAXP; q++) peer_have[p][q] = (uint32_t)delay;
+     if (udp < 0) fprintf(stderr, "net: no UDP socket: the inputs go over TCP\n");
++    { struct sockaddr_in6 sn; socklen_t sl = sizeof sn; if (!getsockname(udp, (struct sockaddr *)&sn, &sl)) DBG("netdbg UDP local me=%d port=%u\n", me, ntohs(sn.sin6_port)); }
+     net_on = 1;
+     fprintf(stderr, "net: session of %d players, this PC is player %d, input delay %d frames\n", nplayers, me + 1, delay);
+ }
+@@ -424,6 +430,7 @@ static void got_input(int slot, const InputMsg *m) {
+         for (int s = 1; s < nplayers; s++) if (s != slot) send_msg(fds[s], M_INPUT, slot, m, sizeof *m);
+ }
+ static void got_hash(int slot, const HashMsg *m) {
++    DBG("netdbg HASH recv me=%d f=%u slot=%d hash=%llx have=%u,%u\n", me, g_dev.frames, slot, (unsigned long long)m->hash, have[0], have[1]);
+     if (slot < 0 || slot >= nplayers) return;
+     int k = (int)(m->frame / 60u % 64u);
+     hashes[slot][k] = m->hash;
+@@ -443,7 +450,8 @@ static void udp_send(int p, UPkt *k, int n) {
+     if (udp < 0 || !ulen[p]) return;
+     k->magic = UMAGIC;
+     for (int q = 0; q < MAXP; q++) k->ack[q] = have[q];
+-    sendto(udp, k, offsetof(UPkt, pads) + (size_t)n * sizeof(NetPad), 0, (struct sockaddr *)&uaddr[p], ulen[p]);
++    ssize_t snd = sendto(udp, k, offsetof(UPkt, pads) + (size_t)n * sizeof(NetPad), 0, (struct sockaddr *)&uaddr[p], ulen[p]);
++    DBG("netdbg SEND me=%d f=%u to=%d port=%u kind=%d slot=%d first=%u n=%u have=%u,%u,%u,%u err=%zd\n", me, g_dev.frames, p, ntohs(((struct sockaddr_in6 *)&uaddr[p])->sin6_port), k->kind, k->slot, k->first, k->n, have[0],have[1],have[2],have[3], snd < 0 ? (ssize_t)errno : snd);
+ }
+ static void udp_inputs(int p, int s) {                          /* to peer p: what it lacks of player s */
+     UPkt k;
+@@ -456,6 +464,9 @@ static void udp_inputs(int p, int s) {                          /* to peer p: wh
+ }
+ static void udp_send_all(void) {
+     if (udp < 0) return;
++    uint64_t now = now_us();
++    if (now - udp_last_send < UDP_GAP_US) return;              /* (a 60 fps game sends every frame) */
++    udp_last_send = now;
+     if (is_host) { for (int p = 1; p < nplayers; p++) for (int s = 0; s < nplayers; s++) if (s != p) udp_inputs(p, s); }
+     else udp_inputs(0, me);
+ }
+@@ -468,10 +479,11 @@ static void udp_ping(void) {
+ static void udp_read(void) {
+     UPkt k;
+     struct sockaddr_storage from;
+-    for (;;) {
++    for (int budget = 256; budget > 0; budget--) {          /* (bounded: a full socket must not hold the frame) */
+         socklen_t fl = sizeof from;
+         ssize_t r = recvfrom(udp, &k, sizeof k, 0, (struct sockaddr *)&from, &fl);
+         if (r < 0) break;
++        DBG("netdbg RECV me=%d f=%u r=%zd fromport=%u kind=%d slot=%d first=%u n=%u ack=%u,%u,%u,%u have=%u,%u,%u,%u\n", me, g_dev.frames, r, ntohs(((struct sockaddr_in6 *)&from)->sin6_port), k.kind, k.slot, k.first, k.n, k.ack[0],k.ack[1],k.ack[2],k.ack[3], have[0],have[1],have[2],have[3]);
+         if (r < (ssize_t)offsetof(UPkt, pads) || k.magic != UMAGIC) continue;
+         if (k.kind == U_PONG) {                                 /* our ping back: the round trip */
+             if (k.slot == me) { double t = (double)(now_us() - k.us) / 1000.0; st_rtt_sum += t; st_rtts++; if (t > st_rtt_max) st_rtt_max = t; }
+@@ -500,21 +512,28 @@ static int pump(int wait_ms) {
+     struct pollfd pf[MAXP + 1];
+     int idx[MAXP + 1], n = 0;
+     for (int s = 0; s < MAXP; s++) if (fds[s] >= 0) { pf[n].fd = fds[s]; pf[n].events = POLLIN; pf[n].revents = 0; idx[n++] = s; }
+-    if (!n) return -1;
+     if (udp >= 0) { pf[n].fd = udp; pf[n].events = POLLIN; pf[n].revents = 0; idx[n++] = -1; }
+-    if (poll(pf, (nfds_t)n, wait_ms) <= 0) return 0;
++    if (!n) return -1;                                          /* (the inputs may still come over UDP) */
++    int pr = poll(pf, (nfds_t)n, wait_ms);
++    if (pr > 0) {
++        for (int q = 0; q < n; q++) DBG("netdbg POLL me=%d f=%u fd=%d idx=%d rev=%x\n", me, g_dev.frames, pf[q].fd, idx[q], pf[q].revents);
++    }
++    if (pr <= 0) return 0;
+     for (int i = 0; i < n; i++) {
+         if (!(pf[i].revents & (POLLIN | POLLHUP | POLLERR))) continue;
+         if (idx[i] < 0) { udp_read(); continue; }
+         int s = idx[i];
+         Buf *b = &rx[s];
++        int closed = 0, bye = 0;
+         for (;;) {
+             if (b->cap - b->n < 4096) { b->cap = b->cap ? b->cap * 2 : 65536; b->b = realloc(b->b, b->cap); }
+             ssize_t k = recv(fds[s], b->b + b->n, b->cap - b->n, 0);
+-            if (k > 0) { b->n += (size_t)k; continue; }
++            if (k > 0) { b->n += (size_t)k; DBG("netdbg TCP read me=%d s=%d k=%zd f=%u\n", me, s, k, g_dev.frames); continue; }
+             if (k < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) break;
+             if (k < 0 && errno == EINTR) continue;
+-            return -1;                                          /* closed or broken */
++            DBG("netdbg TCP CLOSED me=%d s=%d k=%zd errno=%d f=%u\n", me, s, k, errno, g_dev.frames);
++            closed = 1;                                         /* parse what came with the close first */
++            break;
+         }
+         size_t at = 0;
+         while (b->n - at >= sizeof(Hdr)) {
+@@ -522,11 +541,12 @@ static int pump(int wait_ms) {
+             memcpy(&h, b->b + at, sizeof h);
+             if (b->n - at < sizeof h + h.len) break;
+             const uint8_t *p = b->b + at + sizeof h;
++            DBG("netdbg TCP recv me=%d s=%d type=%d slot=%d len=%u f=%u\n", me, s, h.type, h.slot, h.len, g_dev.frames);
+             /* a client's messages are its own; the host's carry the player they are about */
+             int slot = is_host ? s : h.slot;
+             if (h.type == M_INPUT && h.len == sizeof(InputMsg)) { InputMsg m; memcpy(&m, p, sizeof m); got_input(slot, &m); }
+             else if (h.type == M_HASH && h.len == sizeof(HashMsg)) { HashMsg m; memcpy(&m, p, sizeof m); got_hash(slot, &m); }
+-            else if (h.type == M_BYE) return -1;
++            else if (h.type == M_BYE) bye = 1;
+             else if (h.type == M_PING && h.len == sizeof(PingMsg)) send_msg(fds[s], M_PONG, me, p, sizeof(PingMsg));
+             else if (h.type == M_PONG && h.len == sizeof(PingMsg)) {
+                 PingMsg pm; memcpy(&pm, p, sizeof pm);
+@@ -536,13 +556,21 @@ static int pump(int wait_ms) {
+         }
+         memmove(b->b, b->b + at, b->n - at);
+         b->n -= at;
++        if (bye) return -1;                                     /* the player left */
++        if (closed) {
++            if (udp < 0) return -1;                             /* (no other way for the inputs to come) */
++            fprintf(stderr, "net: control connection lost (player %d); the inputs continue over UDP\n", s + 1);
++            close(fds[s]); fds[s] = -1;
++        }
+     }
+     return 0;
+ }
+ 
+ static void broadcast(int type, const void *m, uint32_t n) {
+-    if (is_host) { for (int s = 1; s < nplayers; s++) send_msg(fds[s], type, 0, m, n); }
+-    else send_msg(fds[0], type, me, m, n);
++    int rc;
++    if (is_host) { rc = 0; for (int s = 1; s < nplayers; s++) rc |= send_msg(fds[s], type, 0, m, n); }
++    else rc = send_msg(fds[0], type, me, m, n);
++    DBG("netdbg TCP send me=%d type=%d len=%u f=%u rc=%d errno=%d\n", me, type, n, g_dev.frames, rc, rc ? errno : 0);
+ }
+ 
+ /* the .data hash without what differs between two PCs playing the same game: heap pointers (every allocation's
+@@ -584,6 +612,7 @@ void net_frame(void) {
+     if (udp >= 0) udp_send_all(); else broadcast(M_INPUT, &m, sizeof m);
+     if (f % 60u == 0) {
+         HashMsg hm = {f, 0, sync_hash()};
++        DBG("netdbg HASH send me=%d f=%u hash=%llx have=%u,%u\n", me, f, (unsigned long long)hm.hash, have[0], have[1]);
+         if (getenv("USF_NETDUMP") && f >= (uint32_t)atoi(getenv("USF_NETDUMP_FROM") ? getenv("USF_NETDUMP_FROM") : "0") && f <= 600 + (uint32_t)atoi(getenv("USF_NETDUMP_FROM") ? getenv("USF_NETDUMP_FROM") : "0")) {   /* debug: the .data the hash was taken from */
+             char dn[1200];
+             snprintf(dn, sizeof dn, "%s.p%d.%u", getenv("USF_NETDUMP"), me, f);
+@@ -602,7 +631,7 @@ void net_frame(void) {
+                 last_desync = f;
+             }
+     }
+-    if (f % 15u == 0) {                                         /* the round trip, to each one this PC talks to */
++    if (0 && f % 15u == 0) {                                         /* the round trip, to each one this PC talks to */
+         if (udp >= 0) udp_ping();
+         else { PingMsg pm = {now_us(), (uint32_t)me, 0}; for (int s = 0; s < MAXP; s++) send_msg(fds[s], M_PING, me, &pm, sizeof pm); }
+     }

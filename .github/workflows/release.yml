@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check shell syntax
+        run: sh -n scripts/install.sh scripts/package.sh
+
+      - name: Verify patches against pinned upstream base
+        run: |
+          git init -q /tmp/upstream
+          git -C /tmp/upstream remote add origin https://github.com/BelmanteGu/RaymanOriginsPCRecomp.git
+          git -C /tmp/upstream fetch -q --depth=1 origin 296644e2de4a58687b5b5b9c3d554c3dd71265ca
+          git -C /tmp/upstream checkout -q FETCH_HEAD
+          sh scripts/install.sh --check /tmp/upstream
+
+      - name: Test packaging
+        run: |
+          sh scripts/package.sh 0.0.0-ci dist-ci
+          test -f dist-ci/rayman-origins-coop-0.0.0-ci.tar.gz
+          test -f dist-ci/rayman-origins-coop-0.0.0-ci.zip
+
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build release archives
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          sh scripts/package.sh "$VERSION" dist
+          cp "dist/rayman-origins-coop-$VERSION.tar.gz" dist/rayman-origins-coop.tar.gz
+          cp "dist/rayman-origins-coop-$VERSION.zip" dist/rayman-origins-coop.zip
+          (cd dist && sha256sum rayman-origins-coop*.tar.gz rayman-origins-coop*.zip > SHA256SUMS)
+          (cd dist && sha256sum -c "rayman-origins-coop-$VERSION.tar.gz.sha256")
+          (cd dist && sha256sum -c "rayman-origins-coop-$VERSION.zip.sha256")
+          ls -lh dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.zip dist/*.sha256 dist/SHA256SUMS --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.zip dist/*.sha256 dist/SHA256SUMS \
+              --title "Rayman Origins Online Co-Op $GITHUB_REF_NAME" \
+              --generate-notes
+          fi
+        # Requires the repository workflow token to have contents: write (set at the top of this file).

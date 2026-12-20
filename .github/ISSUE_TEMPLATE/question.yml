@@ -1,0 +1,30 @@
+name: Question
+description: Ask for help installing or playing
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [docs/INSTALL.md](https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/blob/main/docs/INSTALL.md)
+        and [docs/PLAYING.md](https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/blob/main/docs/PLAYING.md) first.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and where are you stuck?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Linux or WSL, GPU, upstream commit/version, number of players.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: Commands you ran and any error output.
+      render: text

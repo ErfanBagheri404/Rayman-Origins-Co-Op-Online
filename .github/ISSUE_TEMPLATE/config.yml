@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Install guide
+    url: https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/blob/main/docs/INSTALL.md
+    about: Requirements, installer flags and manual patch instructions
+  - name: Playing online guide
+    url: https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/blob/main/docs/PLAYING.md
+    about: Hosting, joining, ports and status messages
+  - name: Upstream project
+    url: https://github.com/BelmanteGu/RaymanOriginsPCRecomp
+    about: The Rayman Origins PC recompilation and original netplay branch

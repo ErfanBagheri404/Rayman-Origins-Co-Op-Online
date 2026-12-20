@@ -1,0 +1,12 @@
+# Local build outputs and test archives
+dist/
+dist-*/
+*.sha256
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Game-derived output must never be committed
+private/
+.venv/
