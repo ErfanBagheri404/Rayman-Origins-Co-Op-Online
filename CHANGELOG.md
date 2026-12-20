@@ -3,6 +3,16 @@
 All notable changes to this mod are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] — 2026-12-20
+
+### Changed
+
+- Clarified that direct-IP play works across the internet, not only on a LAN: forward **both TCP `7777` and UDP
+  `7777`** on the host, or use a mesh VPN. Added WSL2 double-NAT and CGNAT notes.
+- Corrected the save documentation: the host's saves are copied into each client's session `netplay` folder; the
+  client's normal saves are not overwritten.
+- Updated the banner wording to mention internet direct IP.
+
 ## [0.1.0] — 2026-12-20
 
 ### Added

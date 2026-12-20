@@ -38,7 +38,7 @@ Everything is applied as two small patches against the upstream `netplay` branch
 - A working **RaymanOriginsPCRecomp** checkout on the `netplay` branch, built once.
 - **Linux x86-64** with Vulkan 1.1, or **Windows with WSL2** (WSLg) and Vulkan.
 - The upstream build dependencies (clang, SDL3, FFmpeg, Vulkan, Python venv). See the [upstream README](https://github.com/BelmanteGu/RaymanOriginsPCRecomp#playing-on-the-pc-linux).
-- A local network for LAN discovery, or the host's address for a direct connection.
+- A LAN or internet connection. LAN discovery is automatic; across the internet players use **ENTER ADDRESS** with the host's IP (see [Play across the internet](#play-across-the-internet-different-cities)).
 
 > This mod targets the Linux/WSL PC build. Android is not supported by this menu yet.
 
@@ -103,21 +103,41 @@ On the host PC:
 
 1. Press **F2**.
 2. Choose **CREATE ROOM**.
-3. Share the `ADDRESS` shown in the room panel. The room uses TCP port `7777`.
+3. Share the `ADDRESS` shown in the room panel for players on your LAN. For players in other cities, share your public IP and follow [Play across the internet](#play-across-the-internet-different-cities). The room always uses port `7777`.
 
 On each other PC:
 
 1. Press **F2**.
-2. Choose **JOIN A ROOM** to pick the room from the LAN list, or **ENTER ADDRESS** to type the host's address.
+2. Choose **JOIN A ROOM** to pick the room from the LAN list, or **ENTER ADDRESS** to type the host's LAN IP, public IP or hostname.
 3. Wait for the host to start.
 
 The host sees everyone in the roster, then chooses **START GAME**. Every game restarts together into the session.
 In game, **F2** shows the roster and lets you leave the room or session.
 
-### Firewall
+### Ports and firewall
 
-On the host, allow inbound **TCP 7777** (lobby and control) and **UDP 7778** (LAN room discovery).
-If rooms do not appear, use **ENTER ADDRESS** with the host's LAN IP; that only needs TCP 7777.
+On the host, allow inbound **TCP 7777** (room lobby, session setup/control and save transfer) and **UDP 7777**
+(session inputs). **UDP 7778** is only the LAN discovery beacon; you do not need it when joining by address.
+
+If rooms do not appear in **JOIN A ROOM**, use **ENTER ADDRESS** with the host's IP to bypass discovery.
+
+### Play across the internet (different cities)
+
+Direct IP play works over the internet: there is no account, matchmaking server or relay. One player hosts and
+everyone else joins with **ENTER ADDRESS**. The host has to make both ports reach their game:
+
+1. Forward **TCP 7777** and **UDP 7777** on the router to the host machine's LAN IP. Both protocols are required:
+   TCP gets everyone into the room, UDP carries the inputs once **START GAME** is pressed. A host that only forwards
+   TCP will fill the room and then stall when the session starts.
+2. Find the router's public IP (a "what is my IP" site, or `curl -s https://api.ipify.org`). Players in other cities
+   type that public IP in **ENTER ADDRESS**.
+3. If your ISP uses CGNAT (the router's WAN address is different from the public IP), incoming port forwards will not
+   work. Use a mesh VPN such as Tailscale or ZeroTier on both sides and enter the host's mesh IP instead.
+
+**WSL2:** by default WSL2 sits behind an extra NAT layer, so forwarding ports only to Windows does not reach the game
+inside the WSL distro. Either enable mirrored networking (`[wsl2]` / `networkingMode=mirrored` in
+`C:\Users\<you>\.wslconfig`) so WSL shares the Windows interfaces, or install a mesh VPN inside the WSL distro and use
+its IP. On the Windows Firewall, allow both TCP and UDP `7777`.
 
 ## Controls
 
@@ -131,10 +151,11 @@ If rooms do not appear, use **ENTER ADDRESS** with the host's LAN IP; that only 
 
 ## How online co-op works
 
-The host opens a room on TCP `7777` and broadcasts its presence to UDP `7778` once a second.
-Clients either hear that beacon or connect directly by address. The host keeps the roster and sends the start command;
-each game relaunches into the session so every player begins from the same state. Inputs travel over UDP with a TCP
-fallback, and the session uses a shared virtual clock.
+The host opens a room on TCP `7777` and broadcasts its presence to UDP `7778` once a second for LAN discovery.
+Clients either hear that beacon or connect directly by address, on a LAN or across the internet. The host keeps the
+roster and sends the start command; each game relaunches into the session so every player begins from the same state.
+Inputs travel over UDP `7777` with a TCP fallback, and the session uses a shared virtual clock. There is no built-in
+NAT traversal or relay: internet play uses direct IP plus host-side port forwarding (or a mesh VPN).
 
 The original online implementation is part of the upstream `netplay` branch. This repository only layers the English
 UI and the transport hardening on top.
@@ -143,11 +164,13 @@ UI and the transport hardening on top.
 
 **`PORT 7777 IN USE`** — another Rayman instance or another program is using the port. Close it and try again.
 
-**No rooms in the list** — both PCs must be on the same LAN, the access point must allow client-to-client traffic,
-and the host firewall must allow UDP `7778`. Use **ENTER ADDRESS** with the host's IP to bypass discovery.
+**No rooms in the list** — discovery is LAN-only. Both PCs must be on the same LAN, the access point must allow
+client-to-client traffic, and the host firewall must allow UDP `7778`. Use **ENTER ADDRESS** with the host's LAN IP
+(or public/mesh IP across the internet) to bypass discovery.
 
 **`COULD NOT CONNECT` / `HOST CLOSED THE ROOM`** — check the address and TCP `7777` on the host. If the host closed the
-room, reopen it and join again.
+room, reopen it and join again. If everyone reaches the room but the game stalls after **START GAME**, UDP `7777` is
+not reaching the host; forward both TCP and UDP `7777`.
 
 **`ROOM FULL`** — a room supports four players including the host.
 
