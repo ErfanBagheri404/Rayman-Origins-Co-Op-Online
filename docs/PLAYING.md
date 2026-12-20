@@ -60,7 +60,8 @@ case use **ENTER ADDRESS** with the host's LAN IP, which bypasses discovery.
 ### Across the internet (different cities)
 
 Direct IP play works across the internet. There is no account, matchmaking or relay; the host only has to make both
-ports reach their game.
+ports reach their game. A full walkthrough for the router page, firewalls, CGNAT and WSL2 is in
+[PORT_FORWARDING.md](PORT_FORWARDING.md).
 
 1. On the host router, forward **TCP `7777`** and **UDP `7777`** to the host machine's LAN IP. Both protocols are
    required: TCP gets players into the room, and UDP carries inputs after **START GAME**. With only TCP forwarded the

@@ -124,7 +124,9 @@ If rooms do not appear in **JOIN A ROOM**, use **ENTER ADDRESS** with the host's
 ### Play across the internet (different cities)
 
 Direct IP play works over the internet: there is no account, matchmaking server or relay. One player hosts and
-everyone else joins with **ENTER ADDRESS**. The host has to make both ports reach their game:
+everyone else joins with **ENTER ADDRESS**. The host has to make both ports reach their game. Step-by-step router
+instructions with Windows/Linux firewall commands, CGNAT checks and WSL2 notes are in
+[docs/PORT_FORWARDING.md](docs/PORT_FORWARDING.md):
 
 1. Forward **TCP 7777** and **UDP 7777** on the router to the host machine's LAN IP. Both protocols are required:
    TCP gets everyone into the room, UDP carries the inputs once **START GAME** is pressed. A host that only forwards
@@ -180,7 +182,7 @@ not reaching the host; forward both TCP and UDP `7777`.
 **The build fails** — make sure the upstream tree built successfully before installing the mod, and run the installer
 again with `--restore` if you want to get back to a clean tree.
 
-More detail: [docs/INSTALL.md](docs/INSTALL.md) · [docs/PLAYING.md](docs/PLAYING.md)
+More detail: [docs/INSTALL.md](docs/INSTALL.md) · [docs/PLAYING.md](docs/PLAYING.md) · [docs/PORT_FORWARDING.md](docs/PORT_FORWARDING.md)
 
 ## Repository layout
 
@@ -188,7 +190,7 @@ More detail: [docs/INSTALL.md](docs/INSTALL.md) · [docs/PLAYING.md](docs/PLAYIN
 patches/     the two patches applied to the upstream runtime
 scripts/     install.sh and the release packager
 assets/      icon, banner, social preview and screenshot
-docs/        install, play and changelog notes
+docs/        install, playing and port forwarding guides
 .github/     validation, release workflow and issue templates
 ```
 

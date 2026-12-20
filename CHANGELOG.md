@@ -3,6 +3,13 @@
 All notable changes to this mod are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] — 2026-12-20
+
+### Added
+
+- Dedicated port-forwarding guide (`docs/PORT_FORWARDING.md`) with router rule fields, Windows/Linux firewall commands,
+  CGNAT check, WSL2 mirrored-vs-NAT steps and mesh-VPN fallback.
+
 ## [0.1.1] — 2026-12-20
 
 ### Changed
