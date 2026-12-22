@@ -9,9 +9,10 @@
 <meta name="theme-color" content="#0a0605">
 <meta name="keywords" content="Rayman Origins, Rayman OriginsPCRecomp, online co-op, PC recomp, WSL2, Linux, Rayman coop">
 <link rel="canonical" href="https://erfanbagheri404.github.io/Rayman-Origins-Co-Op-Online/">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/icon-512.webp" imagesrcset="assets/icon-256.webp 256w, assets/icon-512.webp 512w, assets/icon-1024.webp 1024w" imagesizes="(max-width: 900px) 70vw, 460px" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rayman Origins Online Co-Op">
 <meta property="og:title" content="Rayman Origins Online Co-Op — 4 Players, 4 PCs">
@@ -27,31 +28,20 @@
 <meta name="twitter:image" content="https://erfanbagheri404.github.io/Rayman-Origins-Co-Op-Online/assets/social-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header" id="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="#top" aria-label="Rayman Origins Online Co-Op — home">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <rect width="64" height="64" fill="#0a0605"/><rect x="2" y="2" width="60" height="60" fill="none" stroke="#2b0707" stroke-width="2"/>
-          <rect x="8" y="12" width="48" height="2" fill="#f2ac40"/>
-          <g fill="#f2ac40">
-            <rect x="22" y="18" width="7" height="34"/><rect x="29" y="18" width="14" height="7"/>
-            <rect x="39" y="18" width="7" height="17"/><rect x="29" y="28" width="14" height="7"/>
-            <polygon points="33,33 40,33 49,46 42,46"/>
-          </g>
-          <g fill="#f7efe2">
-            <rect x="12" y="8" width="4" height="4"/><rect x="48" y="8" width="4" height="4"/>
-            <rect x="12" y="52" width="4" height="4"/><rect x="48" y="52" width="4" height="4"/>
-          </g>
-        </svg>
+        <img src="assets/icon-192.png" srcset="assets/icon-192.png 192w, assets/icon.png 1024w" sizes="36px" width="192" height="192" alt="">
       </span>
       <span class="brand-title"><strong>Rayman Origins</strong><span>Online Co-Op</span></span>
     </a>
@@ -59,6 +49,7 @@
       <span class="bar"></span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#dive">The room</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#install">Install</a>
@@ -73,12 +64,18 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero">
-  <span class="hero-side" aria-hidden="true">Rayman Origins · PC recomp · online co-op</span>
-  <div class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="hero-ghost">CO-OP</span>
+  </div>
+  <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-eyebrow">Rayman Origins · PC recomp mod</p>
-      <h1 aria-label="Rayman Origins online co-op"><span class="sr-only">Rayman Origins </span>Online<br><b>Co-op</b></h1>
+      <p class="eyebrow hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>PC recomp mod · F2 overlay</p>
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-brandline">Rayman Origins</span>
+        <span class="hero-word">Online</span>
+        <span class="hero-word hero-word--accent">Co-op</span>
+      </h1>
       <p class="lede">
         Play Rayman Origins with up to three friends, each on their own PC. A polished English room menu
         and a tougher netplay transport for the PC recompilation of Rayman Origins. No account,
@@ -86,32 +83,38 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn--primary btn--lg" href="https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/releases/latest" rel="noopener">
-          Download latest release
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.2 6.2 12l6.4-6.6L13.3 3.6 1.7 9.4l.8-1.2zm3.2 3 2.1-2.2L12 4.6l1.7 1.7L13.3 3.6z"/></svg>
+          <span>Download latest release</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="btn btn--ghost btn--lg" href="#install">How to install</a>
+        <a class="btn btn--ghost btn--lg" href="#dive">
+          <span>See the room menu</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </a>
       </div>
       <ul class="hero-facts">
         <li><b>2–4</b><span>players</span></li>
         <li><b>LAN + IP</b><span>direct play</span></li>
-        <li><b>MIT</b><span>source, patches + installer</span></li>
+        <li><b>MIT</b><span>source + installer</span></li>
       </ul>
       <p class="hero-note">Windows 10/11 x64 · native exe preferred, WSL2 fallback · Linux x86-64 · No game files included</p>
     </div>
 
-    <div class="hero-visual">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <figure class="hero-frame">
-        <div class="hero-frame-top">
-          <span>F2 / Online co-op menu</span>
-          <span class="live">In-game overlay</span>
-        </div>
-        <img class="hero-img" src="assets/screenshot-menu.png" width="960" height="540" loading="eager" fetchpriority="high"
-             alt="The redesigned English online co-op menu overlay in game: Online Co-op title, PLAYER: ERFAN, CREATE ROOM, JOIN A ROOM, CLOSE and the footer hint ARROWS - ENTER - ESC - F2.">
-        <figcaption class="hero-caption">The redesigned English room menu. CREATE ROOM, JOIN A ROOM and ENTER ADDRESS, with readable roster cards and a gold selection row.</figcaption>
-        <span class="hero-key" aria-hidden="true">F2<b>menu</b></span>
+    <div class="hero-visual" data-tilt>
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="hero-ghost-word" aria-hidden="true">F2</div>
+      <figure class="hero-icon-wrap" data-depth="0.35">
+        <img class="hero-icon" src="assets/icon-512.webp" srcset="assets/icon-256.webp 256w, assets/icon-512.webp 512w, assets/icon-1024.webp 1024w" sizes="(max-width: 900px) 70vw, 460px" width="512" height="512" loading="eager" fetchpriority="high" alt="Rayman Origins game icon">
       </figure>
+      <figure class="hero-card" data-depth="0.7">
+        <div class="hero-card-top"><span>F2 / Online co-op menu</span><span class="live">In-game overlay</span></div>
+        <img src="assets/screenshot-menu.png" width="960" height="540" loading="eager"
+             alt="The redesigned English online co-op menu overlay in game: Online Co-op title, PLAYER: ERFAN, CREATE ROOM, JOIN A ROOM, CLOSE and the footer hint ARROWS - ENTER - ESC - F2.">
+      </figure>
+      <div class="hero-badge" aria-hidden="true"><span>4</span><small>players<br>one room</small></div>
     </div>
+  </div>
+  <div class="hero-bottom" aria-hidden="true">
+    <span class="scroll-cue">Scroll to enter the room <i></i></span>
   </div>
 </section>
 
@@ -126,6 +129,59 @@
   </div>
 </div>
 
+<!-- ============ DIVE / SCREEN ============ -->
+<section class="dive" id="dive" aria-labelledby="dive-title">
+  <div class="dive-sticky">
+    <div class="dive-bg" aria-hidden="true">
+      <span class="dive-ghost" data-dive-ghost>CREATE ROOM</span>
+    </div>
+    <div class="wrap dive-copy" data-dive-copy>
+      <p class="eyebrow">01 / The room menu</p>
+      <h2 id="dive-title">Press <span class="keycap">F2</span>.<br>The room is <em>readable.</em></h2>
+      <p>Every title, button, roster label, hint and status message is English. Pick a room, type an address, or host the session yourself.</p>
+    </div>
+    <div class="wrap dive-frame" data-dive-frame>
+      <div class="dive-screen" data-dive-screen>
+        <div class="frame-top" data-dive-chrome>
+          <span>RAYMAN ORIGINS · ONLINE CO-OP</span>
+          <span class="live">In-game overlay</span>
+        </div>
+        <div class="frame-media">
+          <img src="assets/screenshot-menu.png" width="960" height="540" loading="lazy"
+               alt="The redesigned English online co-op menu overlay in game: Online Co-op title, PLAYER: ERFAN, CREATE ROOM, JOIN A ROOM, CLOSE and the footer hint ARROWS - ENTER - ESC - F2.">
+        </div>
+      </div>
+      <figcaption class="frame-caption" data-dive-caption>The redesigned English room menu. CREATE ROOM, JOIN A ROOM and ENTER ADDRESS, with readable roster cards and a gold selection row.</figcaption>
+    </div>
+    <div class="dive-hint" data-dive-hint aria-hidden="true">
+      <span>ARROWS</span><span>ENTER</span><span>ESC</span><span>F2</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" aria-labelledby="manifesto-title">
+  <div class="wrap">
+    <div class="manifesto-top">
+      <p class="eyebrow">02 / The idea</p>
+      <p class="manifesto-note">Built on the upstream netplay branch · two small patches</p>
+    </div>
+    <p class="manifesto-text" id="manifesto-title" data-fill>
+      <span class="mf-phrase">Four PCs.</span>
+      <span class="mf-phrase">One room.</span>
+      <span class="mf-phrase">No accounts.</span>
+      <span class="mf-phrase">No matchmaking.</span>
+      <span class="mf-phrase">No relay.</span>
+      <span class="mf-phrase">Just a host, an address, and up to three friends — <em>exactly the way co-op used to work.</em></span>
+    </p>
+    <div class="manifesto-foot">
+      <p>Everything else is the game you already own. The mod only cleans up the menu and toughens the transport.</p>
+      <a class="text-link" href="#features">See what changed <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANNER ============ -->
 <div class="banner-band" data-reveal>
   <div class="wrap">
     <figure class="banner-frame">
@@ -136,77 +192,80 @@
 </div>
 
 <!-- ============ FEATURES ============ -->
-<section id="features">
+<section id="features" class="section features">
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">01 / Features</p>
-      <div class="lead">
-        <h2>Play with up to 3 friends</h2>
-        <p>Rayman Origins' online co-op is a room-based host/join game on LAN or the internet. This mod
-           makes the menu readable and the session less fragile — nothing else changes.</p>
+    <header class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">03 / Features</p>
+        <h2>Readable menu.<br><em>Tougher</em> session.</h2>
       </div>
-    </div>
+      <p>Rayman Origins' online co-op is a room-based host/join game on LAN or the internet. This mod makes the menu readable and the session less fragile — nothing else changes.</p>
+    </header>
 
-    <div class="features-grid">
-      <article class="feature feature--large" data-reveal>
-        <span class="feature-idx" aria-hidden="true">01</span>
-        <span class="badge">English menu</span>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
-        <h3>English, everywhere</h3>
-        <p>Every title, button, roster label, hint and status message is English. The overlay was hard-coded
-           Portuguese upstream; this is the translated, redesigned version of it.</p>
+    <div class="feature-list">
+      <article class="feature-row" data-reveal>
+        <span class="feature-num" aria-hidden="true">01</span>
+        <div class="feature-main">
+          <p class="feature-tag">English menu</p>
+          <h3>English, everywhere</h3>
+          <p>Every title, button, roster label, hint and status message is English. The overlay was hard-coded Portuguese upstream; this is the translated, redesigned version of it.</p>
+        </div>
         <div class="feature-rows">
-          <b>CREATE ROOM</b><span>Start a room on TCP 7777.</span>
-          <b>JOIN A ROOM</b><span>Pick a discovered room on the LAN.</span>
-          <b>ENTER ADDRESS</b><span>Type a LAN IP, public IP or hostname.</span>
-          <b>START GAME</b><span>The host starts; everyone restarts into the session.</span>
+          <div class="kv"><b>CREATE ROOM</b><span>Start a room on TCP 7777.</span></div>
+          <div class="kv"><b>JOIN A ROOM</b><span>Pick a discovered room on the LAN.</span></div>
+          <div class="kv"><b>ENTER ADDRESS</b><span>Type a LAN IP, public IP or hostname.</span></div>
+          <div class="kv"><b>START GAME</b><span>The host starts; everyone restarts into the session.</span></div>
         </div>
       </article>
 
-      <article class="feature feature--small" data-reveal>
-        <span class="feature-idx" aria-hidden="true">02</span>
-        <span class="badge">Room address + LAN</span>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/></svg>
-        <h3>Room address, LAN and direct IP</h3>
-        <p>The host broadcasts on UDP 7778 for LAN discovery. Everyone else can type the host's address
-           directly — LAN IP, public IP or a mesh-VPN address.</p>
+      <article class="feature-row" data-reveal>
+        <span class="feature-num" aria-hidden="true">02</span>
+        <div class="feature-main">
+          <p class="feature-tag">Room address + LAN</p>
+          <h3>Room address, LAN and direct IP</h3>
+          <p>The host broadcasts on UDP 7778 for LAN discovery. Everyone else can type the host's address directly — LAN IP, public IP or a mesh-VPN address.</p>
+        </div>
         <div class="feature-rows">
-          <b>ADDRESS 192.168.1.104</b><span>Shown in the room panel.</span>
-          <b>PORT 7777</b><span>Always TCP 7777 + UDP 7777.</span>
+          <div class="kv"><b>ADDRESS 192.168.1.104</b><span>Shown in the room panel.</span></div>
+          <div class="kv"><b>PORT 7777</b><span>Always TCP 7777 + UDP 7777.</span></div>
         </div>
       </article>
 
-      <article class="feature" data-reveal>
-        <span class="feature-idx" aria-hidden="true">03</span>
-        <span class="badge">UDP transport</span>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 6-7 9-7s6 2 9 7c-3 5-6 7-9 7s-6-2-9-7z"/><circle cx="12" cy="12" r="2.6"/></svg>
-        <h3>Resilient UDP transport</h3>
-        <p>Paced input packets, a bigger receive buffer and a bounded receive loop. A dropped TCP control
-           connection no longer kills the session while UDP input is still arriving.</p>
-        <p class="small">USF_NETDBG=1 turns on packet tracing, off by default.</p>
-      </article>
-
-      <article class="feature" data-reveal>
-        <span class="feature-idx" aria-hidden="true">04</span>
-        <span class="badge">Host / join</span>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h5v5H5zM14 7h5v5h-5zM9.5 17h5v5h-5z"/><path d="M7.5 12v2h9v2M12 12v5"/></svg>
-        <h3>Host, join, four slots</h3>
-        <p>The host owns the start state and the shared virtual clock. Everyone restarts into the session
-           together — up to four players including the host.</p>
-        <div class="player-slots" aria-label="Roster: host plus three open slots">
-          <span class="slot host">HOST</span><span class="slot">P2</span><span class="slot">P3</span><span class="slot">P4</span>
+      <article class="feature-row" data-reveal>
+        <span class="feature-num" aria-hidden="true">03</span>
+        <div class="feature-main">
+          <p class="feature-tag">UDP transport</p>
+          <h3>Resilient UDP transport</h3>
+          <p>Paced input packets, a bigger receive buffer and a bounded receive loop. A dropped TCP control connection no longer kills the session while UDP input is still arriving.</p>
+        </div>
+        <div class="feature-rows">
+          <div class="kv"><b>USF_NETDBG=1</b><span>Turns on packet tracing, off by default.</span></div>
         </div>
       </article>
 
-      <article class="feature" data-reveal>
-        <span class="feature-idx" aria-hidden="true">05</span>
-        <span class="badge">In-game overlay</span>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v9H4z"/><path d="M7 8V6.5h3V8M14 8V6.5h3V8M7 20h4M16 17.5h3"/></svg>
-        <h3>F2 overlay in game</h3>
-        <p>One key opens the menu. Open the room, see the roster, leave a session and read the controls —
-           keyboard, mouse or gamepad.</p>
+      <article class="feature-row" data-reveal>
+        <span class="feature-num" aria-hidden="true">04</span>
+        <div class="feature-main">
+          <p class="feature-tag">Host / join</p>
+          <h3>Host, join, four slots</h3>
+          <p>The host owns the start state and the shared virtual clock. Everyone restarts into the session together — up to four players including the host.</p>
+        </div>
+        <div class="feature-detail">
+          <div class="player-slots" aria-label="Roster: host plus three open slots">
+            <span class="slot host">HOST</span><span class="slot">P2</span><span class="slot">P3</span><span class="slot">P4</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-row" data-reveal>
+        <span class="feature-num" aria-hidden="true">05</span>
+        <div class="feature-main">
+          <p class="feature-tag">In-game overlay</p>
+          <h3>F2 overlay in game</h3>
+          <p>One key opens the menu. Open the room, see the roster, leave a session and read the controls — keyboard, mouse or gamepad.</p>
+        </div>
         <div class="feature-rows">
-          <b>F2</b><span>Open / close · ARROWS · ENTER · ESC · F2</span>
+          <div class="kv"><b>F2</b><span>Open / close · ARROWS · ENTER · ESC · F2</span></div>
         </div>
       </article>
     </div>
@@ -214,185 +273,181 @@
 </section>
 
 <!-- ============ HOW IT WORKS ============ -->
-<section id="how">
+<section id="how" class="section how">
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">02 / How it works</p>
-      <div class="lead">
-        <h2>From clone to co-op</h2>
-        <p>Two small patches on the upstream <code>netplay</code> branch of the PC recompilation. A wizard or a
-           shell installer applies them; the game stays where it is, on your PC.</p>
+    <header class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">04 / How it works</p>
+        <h2>From clone<br>to <em>co-op.</em></h2>
       </div>
-    </div>
+      <p>Two small patches on the upstream <code>netplay</code> branch of the PC recompilation. A wizard or a shell installer applies them; the game stays where it is, on your PC.</p>
+    </header>
 
     <div class="flow">
       <article class="flow-step" data-reveal>
-        <span class="flow-num">01 — Build upstream</span>
-        <h4>The recompilation</h4>
-        <p>A fresh checkout of the PC recomp on the <code>netplay</code> branch, built once. First build takes
-           about 10–20 minutes.</p>
+        <span class="flow-num" aria-hidden="true">01</span>
+        <p class="flow-tag">01 — Build upstream</p>
+        <h3>The recompilation</h3>
+        <p>A fresh checkout of the PC recomp on the <code>netplay</code> branch, built once. First build takes about 10–20 minutes.</p>
         <code>sh tools/full_pipeline.sh</code>
       </article>
       <article class="flow-step" data-reveal>
-        <span class="flow-num">02 — Apply this mod</span>
-        <h4>Two patches</h4>
-        <p>The installer checks the patches, backs up two files, applies them and rebuilds the runtime in
-           under a minute.</p>
+        <span class="flow-num" aria-hidden="true">02</span>
+        <p class="flow-tag">02 — Apply this mod</p>
+        <h3>Two patches</h3>
+        <p>The installer checks the patches, backs up two files, applies them and rebuilds the runtime in under a minute.</p>
         <code>sh scripts/install.sh ../RaymanOriginsPCRecomp</code>
       </article>
       <article class="flow-step" data-reveal>
-        <span class="flow-num">03 — Create a room</span>
-        <h4>Press F2</h4>
-        <p>Host creates the room and shares the address. Friends join with JOIN A ROOM or ENTER ADDRESS,
-           then the host starts the game.</p>
+        <span class="flow-num" aria-hidden="true">03</span>
+        <p class="flow-tag">03 — Create a room</p>
+        <h3>Press F2</h3>
+        <p>Host creates the room and shares the address. Friends join with JOIN A ROOM or ENTER ADDRESS, then the host starts the game.</p>
         <code>F2 → CREATE ROOM → START GAME</code>
       </article>
     </div>
 
-    <div class="diagram" role="img" aria-label="Diagram: the host PC opens a room on TCP 7777 and UDP 7777, broadcasts on UDP 7778 for LAN discovery, and up to three client PCs join directly.">
-      <div class="diagram-node">
+    <div class="net-diagram" role="img" aria-label="Diagram: the host PC opens a room on TCP 7777 and UDP 7777, broadcasts on UDP 7778 for LAN discovery, and up to three client PCs join directly." data-reveal>
+      <div class="net-host">
         <span class="tag">Host PC</span>
-        <span class="name">Room</span>
-        <span class="sub">Runs on the host. Broadcasts UDP 7778 for LAN discovery.</span>
+        <strong>Room</strong>
+        <span>Runs on the host. Broadcasts UDP 7778 for LAN discovery.</span>
       </div>
-      <div class="diagram-link" aria-hidden="true">
-        <span class="wire"><b>TCP 7777</b> · lobby, session setup, save transfer</span>
-        <span class="wire"><b>UDP 7777</b> · in-game inputs, ping/pong</span>
+      <div class="net-pipe" aria-hidden="true">
+        <div class="pipe-row"><b>TCP 7777</b><span>lobby, session setup, save transfer</span></div>
+        <div class="pipe-row"><b>UDP 7777</b><span>in-game inputs, ping/pong</span></div>
       </div>
-      <div class="clients" aria-hidden="true">
-        <div class="client"><b>Client 01</b>ENTER ADDRESS</div>
-        <div class="client"><b>Client 02</b>JOIN A ROOM</div>
-        <div class="client"><b>Client 03</b>ENTER ADDRESS</div>
+      <div class="net-clients" aria-hidden="true">
+        <div class="client"><b>Client 01</b><span>ENTER ADDRESS</span></div>
+        <div class="client"><b>Client 02</b><span>JOIN A ROOM</span></div>
+        <div class="client"><b>Client 03</b><span>ENTER ADDRESS</span></div>
       </div>
     </div>
 
-    <div class="features-grid">
-      <article class="feature feature--large" data-reveal>
+    <div class="platform-grid">
+      <article class="platform" data-reveal>
         <span class="badge">Recommended on Windows</span>
         <h3>Portable first, WSL2 optional</h3>
-        <p>Download the Windows x64 ZIP and double-click <code>Rayman-Co-Op.bat</code>. The wizard asks for your
-           Rayman Origins folder and Play launches the included <code>Rayman Origins Co-op.exe</code> directly —
-           no WSL, no compiler. The same wizard can still build the upstream recomp on a fresh PC (10–20 minutes)
-           and launch it through WSLg if you prefer a source setup.</p>
+        <p>Download the Windows x64 ZIP and double-click <code>Rayman-Co-Op.bat</code>. The wizard asks for your Rayman Origins folder and Play launches the included <code>Rayman Origins Co-op.exe</code> directly — no WSL, no compiler. The same wizard can still build the upstream recomp on a fresh PC (10–20 minutes) and launch it through WSLg if you prefer a source setup.</p>
         <p class="small">Windows 10/11 x64 · PowerShell 5.1 · no WSL for the portable build</p>
-        <a class="btn btn--outline" href="#install">See install steps →</a>
+        <a class="text-link" href="#install">See install steps <span aria-hidden="true">→</span></a>
       </article>
 
-      <article class="feature feature--small" data-reveal>
+      <article class="platform" data-reveal>
         <span class="badge">Native</span>
         <h3>Linux build</h3>
-        <p>Clone the <code>netplay</code> branch, run the pipeline, apply the mod with the shell installer.
-           Needs x86-64 Linux with Vulkan 1.1.</p>
+        <p>Clone the <code>netplay</code> branch, run the pipeline, apply the mod with the shell installer. Needs x86-64 Linux with Vulkan 1.1.</p>
         <p class="small">clang · SDL3 · FFmpeg · Vulkan headers</p>
-        <a class="btn btn--outline" href="#install">See install steps →</a>
+        <a class="text-link" href="#install">See install steps <span aria-hidden="true">→</span></a>
       </article>
 
-      <article class="feature feature--large" data-reveal>
+      <article class="platform" data-reveal>
         <span class="badge">Supported</span>
         <h3>Native Windows</h3>
-        <p>The release ZIP ships <code>Rayman Origins Co-op.exe</code> with its DLLs. <b>Play</b> starts it directly;
-           a source checkout can use <code>private\build-win\Rayman Origins Co-op.exe</code> or
-           <code>%RAYMAN_NATIVE_EXE%</code>. No WSL2, WSLg or DXVK native is used for the native launch.</p>
+        <p>The release ZIP ships <code>Rayman Origins Co-op.exe</code> with its DLLs. <b>Play</b> starts it directly; a source checkout can use <code>private\build-win\Rayman Origins Co-op.exe</code> or <code>%RAYMAN_NATIVE_EXE%</code>. No WSL2, WSLg or DXVK native is used for the native launch.</p>
         <p class="small">Supported platform · no WSL networking needed</p>
-        <a class="btn btn--outline" href="#status">See status →</a>
+        <a class="text-link" href="#status">See status <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ============ CONNECTION ============ -->
-<section id="connection" class="connection">
-  <div class="wrap">
-    <span class="connection-ghost" aria-hidden="true">7777</span>
-    <div class="connection-grid" data-reveal>
-      <div>
-        <p class="eyebrow">03 / Connection</p>
-        <h2>Open two ports.<br>That's the whole backend.</h2>
-        <p>There is no account, matchmaking server or relay. One player hosts, and everyone else joins
-           directly. The host forwards the two room ports; guests just need normal internet access.</p>
-        <ul class="port-list">
-          <li><code>7777/TCP</code> — room lobby, session setup, save transfer and direct connect.</li>
-          <li><code>7777/UDP</code> — in-game inputs and ping/pong. Required once the game starts.</li>
-          <li><code>7778/UDP</code> — LAN discovery beacon. Only needed on the same LAN.</li>
-        </ul>
-        <a class="btn btn--outline" href="https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/blob/main/docs/PORT_FORWARDING.md" rel="noopener">Read the port-forwarding guide →</a>
-      </div>
-      <div class="rule-card">
+<section id="connection" class="section connection">
+  <div class="wrap connection-grid">
+    <div class="connection-copy" data-reveal>
+      <p class="eyebrow">05 / Connection</p>
+      <h2>Open two ports.<br><em>That's the whole backend.</em></h2>
+      <p>There is no account, matchmaking server or relay. One player hosts, and everyone else joins directly. The host forwards the two room ports; guests just need normal internet access.</p>
+      <ul class="port-list">
+        <li><code>7777/TCP</code> — room lobby, session setup, save transfer and direct connect.</li>
+        <li><code>7777/UDP</code> — in-game inputs and ping/pong. Required once the game starts.</li>
+        <li><code>7778/UDP</code> — LAN discovery beacon. Only needed on the same LAN.</li>
+      </ul>
+      <a class="btn btn--outline" href="https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/blob/main/docs/PORT_FORWARDING.md" rel="noopener">
+        <span>Read the port-forwarding guide</span>
+        <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="rule-card" data-reveal>
+      <div class="rule-top">
         <p class="tool-label">Host utility</p>
-        <h3>Find your public IP</h3>
-        <p>The host's public IP is what friends outside the house type into ENTER ADDRESS. This looks it up
-           through api.ipify.org and copies it for you.</p>
-        <div class="ip-wrap">
-          <div><output id="ip-output" aria-live="polite">Nothing looked up yet.</output> <span id="ip-text"></span></div>
-          <button class="btn btn--primary" id="ip-lookup" type="button">Get &amp; copy my public IP</button>
-          <p class="micro">Only the host needs this. The lookup is optional and happens in your browser.</p>
-        </div>
-        <p class="micro" style="margin-top:14px">No port forwarding (CGNAT, locked router)? Use a mesh VPN like Tailscale
-           or ZeroTier and enter the host's virtual IP instead.</p>
+        <span class="rule-badge">Optional</span>
       </div>
+      <h3>Find your public IP</h3>
+      <p class="rule-copy">The host's public IP is what friends outside the house type into ENTER ADDRESS. This looks it up through api.ipify.org and copies it for you.</p>
+      <div class="ip-wrap">
+        <div class="ip-output-wrap"><output id="ip-output" aria-live="polite">Nothing looked up yet.</output></div>
+        <button class="btn btn--primary" id="ip-lookup" type="button">
+          <span>Get &amp; copy my public IP</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="micro">Only the host needs this. The lookup is optional and happens in your browser.</p>
+      </div>
+      <p class="micro rule-note">No port forwarding (CGNAT, locked router)? Use a mesh VPN like Tailscale or ZeroTier and enter the host's virtual IP instead.</p>
     </div>
   </div>
+  <span class="connection-ghost" aria-hidden="true">7777</span>
 </section>
 
 <!-- ============ INSTALL ============ -->
-<section id="install">
+<section id="install" class="section install">
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">04 / Install</p>
-      <div class="lead">
-        <h2>Three ways in</h2>
-        <p>The portable Windows release is the fastest path: download it, run the wizard, point it at your game
-           folder, and play. The source wizard can also build the PC recomp on a fresh PC; the shell installer is
-           for Linux, WSL2, or anyone who prefers running commands.</p>
+    <header class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">06 / Install</p>
+        <h2>Three ways in.</h2>
       </div>
-    </div>
+      <p>Pick how much you want to touch. <strong>Play now:</strong> extract the portable Windows ZIP and run the wizard. <strong>Build on Linux or WSL:</strong> run the commands yourself. <strong>Make the exe:</strong> go from the upstream checkout to your own packaged Windows ZIP.</p>
+    </header>
 
     <div class="install-grid" data-reveal>
       <aside class="install-req" aria-label="Requirements">
-        <h3>Requirements</h3>
+        <div class="req-head">
+          <p class="tool-label">Checklist</p>
+          <span class="req-badge">v0.3.0</span>
+        </div>
+        <h3>Before you start</h3>
         <ul>
           <li>A legal PC copy of Rayman Origins. Tested: <strong>Rayman.Origins.v1.0.32504-GOG</strong> (DRM-free).</li>
-          <li>Every player needs the same game version, data and mod build. GOG 1.0.32504 on every PC is the tested setup.</li>
-          <li>Windows 10/11 x64 with PowerShell 5.1 for the portable release; no WSL or compiler is needed. Linux x86-64 needs Vulkan 1.1.</li>
-          <li>This mod supports Windows 10/11 x64 (native Windows build preferred, WSL fallback) and native Linux x86-64.
-              Android and macOS are not supported.</li>
-          <li>Source builds only: clang, SDL3, FFmpeg, Vulkan headers, a Python virtualenv. The first WSL build takes about
-              10–20 minutes and several hundred MB of downloads.</li>
-          <li>The portable ZIP includes <code>Rayman Origins Co-op.exe</code> and its DLLs. The game itself is never
-              redistributed; the wizard reads your installed copy.</li>
+          <li>Every player needs the same game version, data and mod build — a mixed room can desync or fail to start.</li>
+          <li>Portable players need Windows 10/11 x64 and PowerShell 5.1; no WSL or compiler. Native Linux needs x86-64 and Vulkan 1.1. Android and macOS are not supported.</li>
+          <li>Source and exe builds add clang, SDL3, FFmpeg, Vulkan headers and a Python virtualenv. The first pipeline run takes about 10–20 minutes and several hundred MB of downloads.</li>
+          <li>No game files are redistributed: the wizard and the exe read your installed copy.</li>
         </ul>
+        <dl class="req-facts">
+          <div><dt>Tested game</dt><dd>GOG 1.0.32504</dd></div>
+          <div><dt>Upstream base</dt><dd>296644e</dd></div>
+          <div><dt>Room ports</dt><dd>7777 TCP + UDP</dd></div>
+        </dl>
       </aside>
 
       <div class="tabs">
         <div class="tab-list" role="tablist" aria-label="Install method">
-          <button type="button" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="true">Windows wizard</button>
-          <button type="button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1">Manual Linux / WSL</button>
+          <button type="button" class="tab" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="true">Windows</button>
+          <button type="button" class="tab" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1">Linux / WSL</button>
+          <button type="button" class="tab" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="false" tabindex="-1">Build the exe</button>
         </div>
 
         <div class="tab-panel" id="panel-windows" role="tabpanel" aria-labelledby="tab-windows" tabindex="0">
           <div class="tab-head">
             <h3>Portable Windows build — <code>Rayman-Co-Op.bat</code></h3>
-            <p>Recommended for Windows. The release ZIP already contains <code>Rayman Origins Co-op.exe</code> and
-               its DLLs, so there is no WSL setup and no compile. Keep the extracted folder together: the wizard uses
-               <code>scripts\</code> and the exe beside it.</p>
+            <p>Recommended for Windows. The release ZIP already contains <code>Rayman Origins Co-op.exe</code> and its DLLs, so there is no WSL setup and no compile. Keep the extracted folder together: the wizard uses <code>scripts\</code> and the exe beside it.</p>
           </div>
 
           <div class="step">
-            <h4>1 — Download the Windows x64 ZIP and extract it</h4>
-            <p>Pick <code>rayman-origins-coop-&lt;version&gt;-windows-x64.zip</code> from the latest release. Extract
-               the whole folder somewhere stable. Do not move the exe or DLLs out of it.</p>
+            <h4><span>01</span>Download the Windows x64 ZIP and extract it</h4>
+            <p>Pick <code>rayman-origins-coop-&lt;version&gt;-windows-x64.zip</code> from the latest release. Extract the whole folder somewhere stable. Do not move the exe or DLLs out of it.</p>
           </div>
           <div class="step">
-            <h4>2 — Run <code>Rayman-Co-Op.bat</code>, then choose [1] Install / update</h4>
-            <p>The wizard asks for your Rayman Origins folder (the one containing <code>Rayman Origins.exe</code>
-               and <code>GameData</code>). It saves that path; your game files are only read, never modified.</p>
-            <p>Choose <code>[2] Play online co-op</code> to launch <code>Rayman Origins Co-op.exe</code> directly.
-               <code>[3] Check my setup</code> verifies the exe, DLLs and game folder.</p>
+            <h4><span>02</span>Run <code>Rayman-Co-Op.bat</code>, then choose [1] Install / update</h4>
+            <p>The wizard asks for your Rayman Origins folder (the one containing <code>Rayman Origins.exe</code> and <code>GameData</code>). It saves that path; your game files are only read, never modified.</p>
+            <p>Choose <code>[2] Play online co-op</code> to launch <code>Rayman Origins Co-op.exe</code> directly. <code>[3] Check my setup</code> verifies the exe, DLLs and game folder.</p>
           </div>
           <div class="step">
-            <h4>3 — Source build (optional) and command line</h4>
-            <p>If you prefer to compile the PC recomp yourself, the same wizard can set up WSL2 + Ubuntu, build the
-               tested commit, apply both patches and rebuild the runtime. The command line is script-friendly too.</p>
+            <h4><span>03</span>Source build (optional) and command line</h4>
+            <p>If you prefer to compile the PC recomp yourself, the same wizard can set up WSL2 + Ubuntu, build the tested commit, apply both patches and rebuild the runtime. The command line is script-friendly too.</p>
             <figure class="code-block">
               <button class="copy-btn" type="button" data-copy>Copy</button>
               <pre><code>Rayman-Co-Op.bat install -Yes -NoPause
@@ -411,9 +466,8 @@ Rayman-Co-Op.bat install -Target E:\RaymanOriginsPCRecomp</code></pre>
           </div>
 
           <div class="step">
-            <h4>1 — Build the PC recompilation first</h4>
-            <p>Clone the <code>netplay</code> branch at the tested base commit, then run the pipeline. The first
-               build takes roughly 10 minutes and downloads several hundred MB.</p>
+            <h4><span>01</span>Build the PC recompilation first</h4>
+            <p>Clone the <code>netplay</code> branch at the tested base commit, then run the pipeline. The first build takes roughly 10 minutes and downloads several hundred MB.</p>
             <figure class="code-block">
               <button class="copy-btn" type="button" data-copy>Copy</button>
               <pre><code>git clone --branch netplay https://github.com/BelmanteGu/RaymanOriginsPCRecomp.git
@@ -424,7 +478,7 @@ sh tools/full_pipeline.sh</code></pre>
           </div>
 
           <div class="step">
-            <h4>2 — Apply this mod</h4>
+            <h4><span>02</span>Apply this mod</h4>
             <p>Download the latest release and run the installer against your checkout.</p>
             <figure class="code-block">
               <button class="copy-btn" type="button" data-copy>Copy</button>
@@ -436,45 +490,137 @@ sh rayman-origins-coop-*/scripts/install.sh ../RaymanOriginsPCRecomp</code></pre
           </div>
 
           <div class="step">
-            <h4>3 — Play</h4>
-            <p>Run the game, press F2 in the room you want, and start. The rebuild after patching is well
-               under a minute.</p>
+            <h4><span>03</span>Play</h4>
+            <p>Run the game, press F2 in the room you want, and start. The rebuild after patching is well under a minute.</p>
             <figure class="code-block">
               <button class="copy-btn" type="button" data-copy>Copy</button>
               <pre><code>cd ../RaymanOriginsPCRecomp
 ./private/build/rayman</code></pre>
             </figure>
           </div>
-          <p class="micro">Installer flags: <code>--check</code> dry run only · <code>--no-build</code> patch and skip
-             the rebuild · <code>--restore</code> put the original files back and rebuild. Every player must use the
-             same mod build and the same game version.</p>
+          <p class="micro">Installer flags: <code>--check</code> dry run only · <code>--no-build</code> patch and skip the rebuild · <code>--restore</code> put the original files back and rebuild. Every player must use the same mod build and the same game version.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-build" role="tabpanel" aria-labelledby="tab-build" tabindex="0" hidden>
+          <div class="tab-head">
+            <h3>Build the exe — from checkout to portable ZIP</h3>
+            <p>This is the full route the portable release is made from. Run it inside WSL2/Ubuntu or native Linux with your legal game copy installed. The Windows exe is cross-compiled in the same WSL checkout, then can be launched natively from Windows.</p>
+            <p class="build-note"><b>Automatic route</b><span>On a fresh Windows PC, <code>Rayman-Co-Op.bat</code> can do the setup for you: it installs WSL2 + Ubuntu, clones the tested commit, creates the virtualenv, prepares DXVK native, runs the pipeline, applies both patches, rebuilds the runtime and saves the settings. Pick <code>[1] Install / update</code> and approve the prompts.</span></p>
+          </div>
+
+          <div class="step">
+            <h4><span>01</span>Build the tested upstream PC recomp</h4>
+            <p>Clone the <code>netplay</code> branch at the pinned base commit and run the pipeline. This reads your game files, generates the lifted objects under <code>private/</code>, and performs the first Linux runtime build.</p>
+            <figure class="code-block">
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+              <pre><code>git clone --branch netplay https://github.com/BelmanteGu/RaymanOriginsPCRecomp.git
+cd RaymanOriginsPCRecomp
+git checkout 296644e2de4a58687b5b5b9c3d554c3dd71265ca
+sh tools/full_pipeline.sh</code></pre>
+            </figure>
+          </div>
+
+          <div class="step">
+            <h4><span>02</span>Apply the co-op mod and rebuild the runtime</h4>
+            <p>From the mod repository, run the shell installer against your checkout. It backs up the two original runtime files, applies both patches and rebuilds <code>private/build/rayman</code>. Run with <code>--check</code> first if you only want a dry run.</p>
+            <figure class="code-block">
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+              <pre><code># from the Rayman-Origins-Co-Op-Online repository root
+sh scripts/install.sh ../RaymanOriginsPCRecomp</code></pre>
+            </figure>
+          </div>
+
+          <div class="step">
+            <h4><span>03</span>Build the native Windows exe</h4>
+            <p>Inside WSL/Ubuntu, build the native target from the patched checkout. The result lands in <code>private/build-win/</code> as <code>Rayman Origins Co-op.exe</code> with the DLLs it loads beside it. Keep that folder together; the wizard checks it automatically for a source checkout.</p>
+            <figure class="code-block">
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+              <pre><code>cd ../RaymanOriginsPCRecomp
+sh runtime/build-win.sh</code></pre>
+            </figure>
+          </div>
+
+          <div class="step">
+            <h4><span>04</span>Package the portable Windows ZIP</h4>
+            <p>From the mod repo root, package the tested native build. The packager adds the wizard, docs, patches, version marker and a <code>.sha256</code> checksum beside the ZIP. Adjust the build path if your checkout is not a sibling folder.</p>
+            <figure class="code-block">
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+              <pre><code>sh scripts/package-windows.sh 0.3.0 ../RaymanOriginsPCRecomp/private/build-win dist</code></pre>
+            </figure>
+          </div>
+
+          <p class="micro">Output: <code>dist/rayman-origins-coop-0.3.0-windows-x64.zip</code> and <code>.zip.sha256</code>. Tagging <code>v*</code> runs the release workflow to validate both patches and publish the source archives; the portable ZIP is built from the tested native build and attached to that release. Rebuild after upstream changes, and keep every player on the same mod build.</p>
         </div>
       </div>
+    </div>
+
+    <div class="install-deep">
+      <article class="deep-card wizard-card" data-reveal>
+        <div class="deep-top">
+          <p class="tool-label">The wizard</p>
+          <span class="rule-badge">Rayman-Co-Op.bat</span>
+        </div>
+        <h3>One batch file, six ways through.</h3>
+        <p>The double-click entry point hands off to <code>scripts\windows-launcher.ps1</code>. It stores your game folder and checkout in <code>%LOCALAPPDATA%\RaymanCoOp\settings.json</code>, checks the patches, and launches the native exe directly when one is present.</p>
+        <ol class="menu-grid">
+          <li><span>[1]</span>Install / update the co-op mod</li>
+          <li><span>[2]</span>Play online co-op</li>
+          <li><span>[3]</span>Check my setup</li>
+          <li><span>[4]</span>Restore the original online mode</li>
+          <li><span>[5]</span>Online play guide</li>
+          <li><span>[6]</span>Requirements / troubleshooting</li>
+        </ol>
+        <p class="micro">Script flags: <code>install -Yes -NoPause</code> · <code>play -NoPause</code> · <code>check</code> · <code>restore</code> · <code>guide</code></p>
+      </article>
+
+      <article class="deep-card build-card" data-reveal>
+        <div class="deep-top">
+          <p class="tool-label">The build</p>
+          <span class="rule-badge">4 stages</span>
+        </div>
+        <h3>From upstream to portable ZIP.</h3>
+        <ol class="pipe">
+          <li>
+            <span class="pipe-num">01</span>
+            <div><b>Lift the recomp</b><p><code>tools/full_pipeline.sh</code> reads your installed game files and fills <code>private/</code> with lifted objects and the first runtime build.</p></div>
+          </li>
+          <li>
+            <span class="pipe-num">02</span>
+            <div><b>Patch and rebuild</b><p><code>scripts/install.sh</code> backs up the originals, applies both co-op patches and rebuilds <code>private/build/rayman</code>.</p></div>
+          </li>
+          <li>
+            <span class="pipe-num">03</span>
+            <div><b>Cross-compile for Windows</b><p><code>runtime/build-win.sh</code> produces <code>private/build-win/Rayman Origins Co-op.exe</code> plus its DLLs inside WSL.</p></div>
+          </li>
+          <li>
+            <span class="pipe-num">04</span>
+            <div><b>Package the release</b><p><code>scripts/package-windows.sh</code> bundles the exe, DLLs, launcher, docs and patches into the versioned ZIP and <code>.sha256</code> file.</p></div>
+          </li>
+        </ol>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- ============ STATUS ============ -->
-<section id="status" class="status">
+<section id="status" class="section status">
   <div class="wrap">
     <div class="status-grid" data-reveal>
       <div>
-        <p class="eyebrow">05 / Status</p>
-        <h2>Windows portable:<br><span class="status-big">ready</span></h2>
-        <p>The release ZIP ships <code>Rayman Origins Co-op.exe</code> and its DLLs, so <b>Play</b> launches the
-           native Windows game with no WSL, WSLg or DXVK. A source checkout can use
-           <code>private\build-win\Rayman Origins Co-op.exe</code> or <code>%RAYMAN_NATIVE_EXE%</code> instead;
-           if no native exe exists, the wizard falls back to the Linux build inside WSL2 + WSLg.</p>
+        <p class="eyebrow">07 / Status</p>
+        <h2>Windows portable:<br><span class="status-big">ready.</span></h2>
+        <p>The release ZIP ships <code>Rayman Origins Co-op.exe</code> and its DLLs, so <b>Play</b> launches the native Windows game with no WSL, WSLg or DXVK. A source checkout can use <code>private\build-win\Rayman Origins Co-op.exe</code> or <code>%RAYMAN_NATIVE_EXE%</code> instead; if no native exe exists, the wizard falls back to the Linux build inside WSL2 + WSLg.</p>
         <a class="btn btn--primary" href="https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/blob/main/docs/WINDOWS_WIZARD.md" rel="noopener">
-          Read the Windows wizard guide ↗
+          <span>Read the Windows wizard guide</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
       <div>
         <ul class="status-board">
-          <li><span class="dot ok" aria-hidden="true"></span><b>Windows 10/11 x64</b><br><span>Supported — native exe preferred, WSL2 + WSLg fallback</span></li>
-          <li><span class="dot ok" aria-hidden="true"></span><b>Linux x86-64</b><br><span>Supported — native build</span></li>
-          <li><span class="dot not" aria-hidden="true"></span><b>Android</b><br><span>Not supported by this mod's menu</span></li>
-          <li><span class="dot not" aria-hidden="true"></span><b>macOS</b><br><span>Not supported</span></li>
+          <li><span class="dot ok" aria-hidden="true"></span><div><b>Windows 10/11 x64</b><span>Supported — native exe preferred, WSL2 + WSLg fallback</span></div></li>
+          <li><span class="dot ok" aria-hidden="true"></span><div><b>Linux x86-64</b><span>Supported — native build</span></div></li>
+          <li><span class="dot not" aria-hidden="true"></span><div><b>Android</b><span>Not supported by this mod's menu</span></div></li>
+          <li><span class="dot not" aria-hidden="true"></span><div><b>macOS</b><span>Not supported</span></div></li>
         </ul>
       </div>
     </div>
@@ -483,78 +629,70 @@ sh rayman-origins-coop-*/scripts/install.sh ../RaymanOriginsPCRecomp</code></pre
       <span class="stamp" aria-hidden="true">SUPPORTED</span>
       <div class="inner">
         <h3>Portable first, WSL fallback</h3>
-        <p>The release exe runs without WSL2, WSLg or DXVK native, so it needs no WSL networking or Vulkan stack;
-           forward to the Windows LAN IP and allow TCP/UDP <code>7777</code> on Windows Firewall. Source builders
-           can rebuild it inside WSL with <code>cd &lt;checkout&gt; &amp;&amp; sh runtime/build-win.sh</code>. If no
-           native exe exists, the wizard builds and launches the WSL fallback instead; its Vulkan/DXVK setup is
-           covered in the install guide.</p>
-        <a class="more" href="https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/blob/main/docs/INSTALL.md">
-          docs/INSTALL.md — WSL2 graphics and launch wrapper
-        </a>
+        <p>The release exe runs without WSL2, WSLg or DXVK native, so it needs no WSL networking or Vulkan stack; forward to the Windows LAN IP and allow TCP/UDP <code>7777</code> on Windows Firewall. Source builders can rebuild it inside WSL with <code>cd &lt;checkout&gt; &amp;&amp; sh runtime/build-win.sh</code>. If no native exe exists, the wizard builds and launches the WSL fallback instead; its Vulkan/DXVK setup is covered in the install guide.</p>
+        <a class="more" href="https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/blob/main/docs/INSTALL.md">docs/INSTALL.md — WSL2 graphics and launch wrapper</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section id="faq">
+<section id="faq" class="section faq-section">
   <div class="wrap faq-grid">
     <div class="faq-intro" data-reveal>
-      <p class="eyebrow">06 / FAQ</p>
-      <h2>Questions, answered</h2>
+      <p class="eyebrow">08 / FAQ</p>
+      <h2>Questions,<br><em>answered.</em></h2>
       <p>Four people, four PCs, one room. The short answers to the things people hit first.</p>
     </div>
 
     <div class="faq">
       <details data-reveal>
         <summary><span class="q"><span class="summary-num">01</span>The game window is blank on WSLg</span><span class="plus" aria-hidden="true">+</span></summary>
-        <p>This applies only to the WSL fallback; a native Windows exe does not use WSLg. Run
-           <code>wsl --shutdown</code> from Windows, then reopen the wizard. Inside WSL, check
-           <code>echo $DISPLAY</code> is set (WSLg normally gives <code>:0</code> or similar) and that your Vulkan
-           driver is there. <code>Rayman-Co-Op.bat</code> → <code>[3] Check my setup</code> re-detects WSLg, Mesa
-           Dozen and DXVK, then <code>[1] Install / update the co-op mod</code> repairs the saved setup. If the game
-           still exits before a window opens, run the game from a WSL terminal to read the full Vulkan/DXVK error —
-           see the WSL2 graphics section of the install guide.</p>
+        <p>This applies only to the WSL fallback; a native Windows exe does not use WSLg. Run <code>wsl --shutdown</code> from Windows, then reopen the wizard. Inside WSL, check <code>echo $DISPLAY</code> is set (WSLg normally gives <code>:0</code> or similar) and that your Vulkan driver is there. <code>Rayman-Co-Op.bat</code> → <code>[3] Check my setup</code> re-detects WSLg, Mesa Dozen and DXVK, then <code>[1] Install / update the co-op mod</code> repairs the saved setup. If the game still exits before a window opens, run the game from a WSL terminal to read the full Vulkan/DXVK error — see the WSL2 graphics section of the install guide.</p>
       </details>
 
       <details data-reveal>
         <summary><span class="q"><span class="summary-num">02</span>Which ports do I need?</span><span class="plus" aria-hidden="true">+</span></summary>
-        <p>The host allows inbound <code>7777/TCP</code> (lobby, session setup, save transfer) and
-           <code>7777/UDP</code> (in-game inputs). Forward both, or the room fills and the game stalls after
-           START GAME. <code>7778/UDP</code> is only the LAN discovery beacon — useful on the same LAN, not
-           needed when joining by address. Guests only need outbound access to the host.</p>
+        <p>The host allows inbound <code>7777/TCP</code> (lobby, session setup, save transfer) and <code>7777/UDP</code> (in-game inputs). Forward both, or the room fills and the game stalls after START GAME. <code>7778/UDP</code> is only the LAN discovery beacon — useful on the same LAN, not needed when joining by address. Guests only need outbound access to the host.</p>
       </details>
 
       <details data-reveal>
         <summary><span class="q"><span class="summary-num">03</span>We are behind CGNAT / cannot forward ports</span><span class="plus" aria-hidden="true">+</span></summary>
-        <p>If the router's WAN address is not your public IP (typical for CGNAT), incoming port forwards will not
-           work. Use a peer-to-peer virtual LAN — Tailscale, ZeroTier, Radmin VPN or Hamachi — on every PC, then
-           the host creates a room and friends join with ENTER ADDRESS using the host's virtual IP. If Play uses the
-           WSL fallback, install the VPN inside the WSL distro; for the native Windows exe, install it on Windows as
-           usual. Make sure both TCP and UDP 7777 pass between all players.</p>
+        <p>If the router's WAN address is not your public IP (typical for CGNAT), incoming port forwards will not work. Use a peer-to-peer virtual LAN — Tailscale, ZeroTier, Radmin VPN or Hamachi — on every PC, then the host creates a room and friends join with ENTER ADDRESS using the host's virtual IP. If Play uses the WSL fallback, install the VPN inside the WSL distro; for the native Windows exe, install it on Windows as usual. Make sure both TCP and UDP 7777 pass between all players.</p>
       </details>
 
       <details data-reveal>
         <summary><span class="q"><span class="summary-num">04</span>Do I have to own the game?</span><span class="plus" aria-hidden="true">+</span></summary>
-        <p>Yes. A legal PC copy of Rayman Origins is required. This repository ships no game files or game data;
-           the release adds a prebuilt Windows co-op exe and its DLLs, but the game itself is still yours. Tested
-           setup: the DRM-free GOG build <code>Rayman.Origins.v1.0.32504</code>. Every player must use the same
-           game version, data and mod build.</p>
+        <p>Yes. A legal PC copy of Rayman Origins is required. This repository ships no game files or game data; the release adds a prebuilt Windows co-op exe and its DLLs, but the game itself is still yours. Tested setup: the DRM-free GOG build <code>Rayman.Origins.v1.0.32504</code>. Every player must use the same game version, data and mod build.</p>
       </details>
 
       <details data-reveal>
         <summary><span class="q"><span class="summary-num">05</span>Is there matchmaking or an account?</span><span class="plus" aria-hidden="true">+</span></summary>
-        <p>No accounts, no matchmaking, no relay server. The host opens a room, shares an address, and friends
-           join directly. Across the internet that means port forwarding (TCP and UDP 7777) or a virtual LAN.</p>
+        <p>No accounts, no matchmaking, no relay server. The host opens a room, shares an address, and friends join directly. Across the internet that means port forwarding (TCP and UDP 7777) or a virtual LAN.</p>
       </details>
 
       <details data-reveal>
         <summary><span class="q"><span class="summary-num">06</span>Can I play on Steam, Android or macOS?</span><span class="plus" aria-hidden="true">+</span></summary>
-        <p>The tested setup is GOG 1.0.32504 on every PC; Steam copies and mixed GOG/Steam rooms have not been
-           tested and can desync or fail to start. Android and macOS are not supported by this mod — the
-           Linux x86-64 and Windows PC build are the target; on Windows the wizard prefers the native exe and
-           falls back to WSL2 + WSLg.</p>
+        <p>The tested setup is GOG 1.0.32504 on every PC; Steam copies and mixed GOG/Steam rooms have not been tested and can desync or fail to start. Android and macOS are not supported by this mod — the Linux x86-64 and Windows PC build are the target; on Windows the wizard prefers the native exe and falls back to WSL2 + WSLg.</p>
       </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta" aria-labelledby="final-title">
+  <div class="wrap">
+    <p class="eyebrow">Ready when you are</p>
+    <h2 id="final-title">Four PCs.<br><em>One adventure.</em></h2>
+    <div class="final-actions">
+      <a class="btn btn--primary btn--lg" href="https://github.com/ErfanBagheri404/Rayman-Origins-Co-Op-Online/releases/latest" rel="noopener">
+        <span>Download latest release</span>
+        <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="btn btn--ghost btn--lg" href="#install">
+        <span>Read the install guide</span>
+        <span class="btn-arrow" aria-hidden="true">↓</span>
+      </a>
     </div>
   </div>
 </section>
@@ -564,30 +702,17 @@ sh rayman-origins-coop-*/scripts/install.sh ../RaymanOriginsPCRecomp</code></pre
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="Rayman Origins Online Co-Op — home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <rect width="64" height="64" fill="#0a0605"/><rect x="2" y="2" width="60" height="60" fill="none" stroke="#2b0707" stroke-width="2"/>
-              <rect x="8" y="12" width="48" height="2" fill="#f2ac40"/>
-              <g fill="#f2ac40">
-                <rect x="22" y="18" width="7" height="34"/><rect x="29" y="18" width="14" height="7"/>
-                <rect x="39" y="18" width="7" height="17"/><rect x="29" y="28" width="14" height="7"/>
-                <polygon points="33,33 40,33 49,46 42,46"/>
-              </g>
-              <g fill="#f7efe2">
-                <rect x="12" y="8" width="4" height="4"/><rect x="48" y="8" width="4" height="4"/>
-                <rect x="12" y="52" width="4" height="4"/><rect x="48" y="52" width="4" height="4"/>
-              </g>
-            </svg>
-          </span>
-          <span class="brand-title"><strong>Rayman Origins</strong><span>Online Co-Op</span></span>
-        </a>
-        <p class="footer-tag">A fan-made mod for the PC recompilation of Rayman Origins: an English online co-op
-           menu, a tougher netplay transport, and a prebuilt Windows release. Up to 4 players, 4 PCs, LAN or direct IP.</p>
-      </div>
+    <div class="footer-top">
+      <a class="brand footer-brand" href="#top" aria-label="Rayman Origins Online Co-Op — home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/icon-192.png" srcset="assets/icon-192.png 192w, assets/icon.png 1024w" sizes="44px" width="192" height="192" alt="">
+        </span>
+        <span class="brand-title"><strong>Rayman Origins</strong><span>Online Co-Op</span></span>
+      </a>
+      <p class="footer-tag">A fan-made mod for the PC recompilation of Rayman Origins: an English online co-op menu, a tougher netplay transport, and a prebuilt Windows release. Up to 4 players, 4 PCs, LAN or direct IP.</p>
+    </div>
 
+    <div class="footer-grid">
       <div class="footer-col">
         <h3>Project</h3>
         <ul>
@@ -621,9 +746,7 @@ sh rayman-origins-coop-*/scripts/install.sh ../RaymanOriginsPCRecomp</code></pre
 
     <div class="footer-bottom">
       <p>© 2026 Erfan Bagheri · MIT licensed · <a href="#top">Back to top ↑</a></p>
-      <p class="footer-disclaimer">Rayman Origins and all related characters and artwork are © Ubisoft.
-         This is an unofficial fan project, not affiliated with or endorsed by Ubisoft. No game files,
-         executables or playable game data are included in this repository.</p>
+      <p class="footer-disclaimer">Rayman Origins and all related characters and artwork are © Ubisoft. This is an unofficial fan project, not affiliated with or endorsed by Ubisoft. No game files, executables or playable game data are included in this repository.</p>
     </div>
   </div>
 </footer>
@@ -644,6 +767,8 @@ sh rayman-origins-coop-*/scripts/install.sh ../RaymanOriginsPCRecomp</code></pre
   "description":"A fan-made mod for the PC recompilation of Rayman Origins: an English online co-op menu, a tougher netplay transport, and a prebuilt Windows release. Up to 4 players, 4 PCs, LAN or direct IP."
 }
 </script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>

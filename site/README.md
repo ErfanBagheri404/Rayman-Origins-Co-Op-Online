@@ -10,13 +10,17 @@ Everything needed to serve it lives in this folder.
 ```
 index.html            single-page site (semantic HTML, SEO/OpenGraph/Twitter meta, JSON-LD)
 styles.css            design system in CSS variables, responsive 360px–1920px, reduced-motion support
-main.js               sticky header, mobile nav, reveal-on-scroll, install tabs, copy buttons, public-IP lookup (vanilla JS, no dependencies)
+main.js               header, mobile nav, IntersectionObserver reveals, GSAP pinned dive, install tabs, copy buttons, public-IP lookup
+vendor/gsap.min.js    vendored GSAP 3.13 (no CDN dependency for motion)
+vendor/ScrollTrigger.min.js
 assets/banner.png     copied from the repository assets
 assets/screenshot-menu.png
 assets/social-preview.png
-assets/icon.png
-assets/favicon.svg    inline pixel "R" mark
-assets/favicon-32.png / apple-touch-icon.png  generated from icon.png
+assets/icon.png       source game icon (1024px)
+assets/icon-192.png / icon-256.png / icon-512.png   resized game icon
+assets/icon-256.webp / icon-512.webp / icon-1024.webp  optimized display versions
+assets/favicon.ico / favicon-32.png / apple-touch-icon.png  generated from icon.png
+assets/favicon.svg    legacy inline pixel "R" mark (unused)
 ```
 
 ## Local preview
@@ -58,14 +62,19 @@ and uses a `pages` concurrency group with `cancel-in-progress: true`.
   is the only hard-coded version and should be bumped with new releases.
 - **Social preview:** `og:image` and `twitter:image` are absolute URLs pointing at
   `assets/social-preview.png` under the Pages URL.
-- **Screenshot:** the hero image is `assets/screenshot-menu.png`. Replace the file (keep it
+- **Screenshot:** `assets/screenshot-menu.png` is used in the hero card and the pinned dive. Replace the file (keep it
   960×540, or update the `width`/`height` attributes) and the alt text if the menu changes.
+- **Icon:** `assets/icon.png` is the source for the favicon and resized PNG/WebP files. Replace it and regenerate
+  `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-256.png`, `icon-512.png`,
+  `icon-256.webp`, `icon-512.webp` and `icon-1024.webp`.
 - **Dates / status:** the "Windows portable: ready" section says the release ZIP includes
   `Rayman Origins Co-op.exe`; a source checkout can use `private\build-win\Rayman Origins Co-op.exe` or
   `RAYMAN_NATIVE_EXE`, and falls back to WSL2 + WSLg when no native exe is present. Keep the wording in sync with
   `docs/INSTALL.md`, `docs/PLAYING.md` and the wizard.
-- **Fonts:** Archivo Black and JetBrains Mono load from Google Fonts with system fallbacks;
-  the page works offline on the fallback stacks.
+- **Fonts:** Archivo Black (display), Inter Tight (body) and JetBrains Mono (labels) load from Google Fonts with
+  system fallbacks; the page works offline on the fallback stacks.
+- **Motion:** GSAP + ScrollTrigger are vendored under `vendor/`. The pinned dive and scroll-scrubbed copy are
+  disabled under `prefers-reduced-motion: reduce`; all content stays visible without JavaScript.
 - **Public IP tool:** the "Find your public IP" button calls `https://api.ipify.org?format=json`
   only when clicked, then copies the result with the Clipboard API. If you would rather not
   make that request, remove the `.rule-card` block in the Connection section and the IP block
