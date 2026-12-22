@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rayman Origins Online Co-Op">
+  <rect width="64" height="64" fill="#0a0605"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#3c0d0b" stroke-width="2"/>
+  <rect x="8" y="12" width="48" height="2" fill="#f2ac40"/>
+  <g fill="#f2ac40">
+    <rect x="22" y="18" width="7" height="34"/>
+    <rect x="29" y="18" width="14" height="7"/>
+    <rect x="39" y="18" width="7" height="17"/>
+    <rect x="29" y="28" width="14" height="7"/>
+    <polygon points="33,33 40,33 49,46 42,46"/>
+  </g>
+  <g fill="#f7efe2">
+    <rect x="12" y="8" width="4" height="4"/><rect x="48" y="8" width="4" height="4"/>
+    <rect x="12" y="52" width="4" height="4"/><rect x="48" y="52" width="4" height="4"/>
+  </g>
+</svg>

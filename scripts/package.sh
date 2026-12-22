@@ -20,12 +20,13 @@ mkdir -p "$STAGE"
 
 # Top-level files
 cp "$ROOT/README.md" "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.md" "$ROOT/CHANGELOG.md" "$STAGE/"
+cp "$ROOT/Rayman-Co-Op.bat" "$STAGE/"
 
 # Mod payload and docs
 cp -R "$ROOT/patches" "$ROOT/scripts" "$ROOT/docs" "$ROOT/assets" "$STAGE/"
 
 # Make permissions deterministic in the archive (the repository checkout already sets the executable bit).
-chmod 755 "$STAGE/scripts/install.sh" "$STAGE/scripts/package.sh"
+chmod 755 "$STAGE/scripts/install.sh" "$STAGE/scripts/package.sh" "$STAGE/scripts/package-windows.sh" "$STAGE/scripts/coop-wsl.sh" "$STAGE/scripts/bootstrap-wsl.sh"
 find "$STAGE" -type d -exec chmod 755 {} +
 
 ( cd "$OUT" && tar -czf "$NAME.tar.gz" "$NAME" )

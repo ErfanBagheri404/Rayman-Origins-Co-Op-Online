@@ -12,14 +12,26 @@ You do **not** need to forward `7778` for internet play. That port is only the L
 > Only the host needs port forwarding. Guests just need normal internet access and the host's public IP in
 > **ENTER ADDRESS**.
 
+## Supported platforms
+
+| Platform | Status | Networking note |
+|---|---|---|
+| **Windows 10/11 x64** | **Supported** | Play launches the native Windows exe when present, otherwise the WSL2 + WSLg fallback. For WSL, follow the WSL2 sections below; mirrored networking makes the host reachable at the Windows LAN IP. |
+| **Linux x86-64** | **Supported** | Play the native build and forward to the Linux PC's LAN IP. Requires Vulkan 1.1. |
+| **Native Windows x64** | **Supported** | The portable release and source builds launch `Rayman Origins Co-op.exe` directly on Windows. Forward to the Windows PC's LAN IP; the WSL2 NAT notes below do not apply. |
+| **Android** | **Not supported by this mod** | This menu and session re-exec flow target the Linux/WSL PC build only. |
+| **macOS** | **Not supported** | Neither the upstream PC recomp nor this mod targets macOS. |
+
 ## 1. Find the host PC's LAN IP
 
 The host's game must be reachable at this address from the router.
 
-- **Windows with WSL mirrored networking:** use the Windows Wi-Fi/Ethernet IPv4 address (`ipconfig`).
+- **Windows with the native Windows build:** use the Windows Wi-Fi/Ethernet IPv4 address (`ipconfig`). The game
+  listens directly on Windows.
+- **Windows with the WSL fallback and mirrored networking:** use the Windows Wi-Fi/Ethernet IPv4 address (`ipconfig`).
 - **Native Linux:** use the Linux PC's LAN IPv4 address (`hostname -I` or `ip -4 addr`).
-- **Windows with default WSL2 NAT:** see [WSL2](#wsl2-default-nat) below first. Forwarding to the Windows IP alone
-  will not reach a game running inside a NATed WSL2 distro.
+- **Windows with the WSL fallback on default WSL2 NAT:** see [WSL2](#wsl2-default-nat) below first. Forwarding to the
+  Windows IP alone will not reach a game running inside a NATed WSL2 distro.
 
 Example: `192.168.1.104`.
 
@@ -97,7 +109,8 @@ joining from outside. There is no reliable generic online UDP port checker for t
 
 ## WSL2 default NAT
 
-By default WSL2 runs behind its own NAT, so the game's sockets live inside the WSL VM, not on the Windows LAN
+This section applies only when **Play** uses the WSL fallback, not when it launches the native Windows exe. By
+default WSL2 runs behind its own NAT, so the game's sockets live inside the WSL VM, not on the Windows LAN
 interface. Router forwarding to the Windows IP will not reach the game, and `netsh interface portproxy` only forwards
 TCP (not the UDP `7777` the session needs).
 
@@ -122,17 +135,38 @@ wslinfo --networking-mode
 - **Still on NAT / can't change it:** use a mesh VPN inside the WSL distro (see below), or run the game on a native
   Linux machine.
 
-## Alternative: no router changes (mesh VPN)
+## Alternative: no router changes (virtual LAN / mesh VPN)
 
-If port forwarding is blocked (CGNAT, locked router, mobile internet), use a mesh VPN such as **Tailscale** or
-**ZeroTier** on every player's machine:
+If port forwarding is blocked (CGNAT, locked router, mobile internet), use a peer-to-peer virtual LAN such as
+**Tailscale**, **ZeroTier**, **Radmin VPN** or **Hamachi** on every player's machine:
 
-1. Install and sign in to the same mesh network on every PC (inside the WSL distro if the game runs there).
-2. Get the host's mesh IP, e.g. `tailscale ip -4` (usually `100.x.y.z`).
-3. Host creates the room; guests choose **ENTER ADDRESS** and type that mesh IP.
+1. Install the app and join the same virtual network on every PC:
+   - Tailscale: sign in to the same tailnet; host IP from `tailscale ip -4` (usually `100.x.y.z`).
+   - ZeroTier: join the same network ID and authorize each device; use the host's Managed IP or
+     `zerotier-cli listnetworks`.
+   - Radmin VPN / Hamachi: create or join one network; use the host's VPN IPv4.
+2. If Play uses the WSL fallback, install/run the VPN **inside the WSL distro**, or enable WSL mirrored networking and
+   check `ip addr` inside WSL shows the virtual adapter. A Windows-only VPN interface may not be visible to the game.
+   If Play uses the native Windows build, install the VPN on Windows as usual.
+3. Host: **F2 -> CREATE ROOM**. Guests: **F2 -> ENTER ADDRESS**, type the host's virtual IP, **CONNECT**. Host
+   chooses **START GAME** once everyone is in the roster.
+4. Use **ENTER ADDRESS**, not **JOIN A ROOM**: LAN discovery broadcast (UDP `7778`) usually does not cross a VPN.
+   Router port-forwards and UDP `7778` are not needed for this path.
+5. The VPN must pass **both TCP `7777` and UDP `7777`** between all players. If the room fills but the game stalls
+   after **START GAME**, UDP is blocked; enable the VPN's direct-UDP/relay option or try another service. Allow
+   both ports on the host firewall/virtual interface if prompted.
 
 The game does not include a VPN, relay or NAT-traversal service itself; this is just using the direct-IP menu over a
-private mesh network.
+private virtual network. [PLAYING.md](PLAYING.md) has the short version.
+
+## Game accelerator VPNs
+
+**PacketRaft** and similar game-accelerator VPNs are a different tool from a virtual LAN. They route your traffic
+through a provider's server to reduce ping or bypass ISP restrictions. They do not put players on one LAN, give you
+an address the host can accept incoming connections on, or replace port forwarding. Do not enter a PacketRaft exit
+server address in **ENTER ADDRESS** and expect other players to reach the host through it; use port forwarding (this
+guide) or a peer-to-peer virtual LAN such as Tailscale/ZeroTier. If every player already has good connectivity,
+a ping reducer may help latency, but it is not part of the game's connection path.
 
 ## Security note
 

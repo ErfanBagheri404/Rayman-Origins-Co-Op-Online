@@ -15,7 +15,28 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Check shell syntax
-        run: sh -n scripts/install.sh scripts/package.sh
+        run: sh -n scripts/install.sh scripts/package.sh scripts/bootstrap-wsl.sh scripts/coop-wsl.sh
+
+      - name: Check PowerShell syntax and file size
+        run: |
+          test "$(find scripts -name '*.ps1' | wc -l)" -ge 6
+          for f in scripts/*.ps1; do
+            lines=$(wc -l < "$f")
+            echo "$f: $lines lines"
+            test "$lines" -le 700
+          done
+          pwsh -NoProfile -Command '
+            $failed = $false
+            Get-ChildItem scripts -Filter *.ps1 | ForEach-Object {
+              $tokens = $null; $errors = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors)
+              if ($errors) {
+                $errors | ForEach-Object { Write-Host "$($_.Extent.File):$($_.Extent.StartLineNumber) $($_.Message)" }
+                $failed = $true
+              }
+            }
+            if ($failed) { exit 1 }
+          '
 
       - name: Verify patches apply to upstream netplay base
         run: |
@@ -34,4 +55,6 @@ jobs:
           test -f dist-ci/rayman-origins-coop-0.0.0-ci.tar.gz
           test -f dist-ci/rayman-origins-coop-0.0.0-ci.zip
           tar -tzf dist-ci/rayman-origins-coop-0.0.0-ci.tar.gz | grep -q 'scripts/install.sh'
+          tar -tzf dist-ci/rayman-origins-coop-0.0.0-ci.tar.gz | grep -q 'scripts/bootstrap-wsl.sh'
+          tar -tzf dist-ci/rayman-origins-coop-0.0.0-ci.tar.gz | grep -q 'scripts/wizard-banner.ps1'
           (cd dist-ci && sha256sum -c rayman-origins-coop-0.0.0-ci.tar.gz.sha256)
