@@ -18,6 +18,10 @@ a polished English online menu, a more resilient netplay session, and a **prebui
 
 ![The online co-op menu, opened with F2 in game](assets/screenshot-menu.png)
 
+![The same in-game cutscene on all four players' screens in a four-player online session](assets/screenshot-four-players.png)
+
+*Four-player online session — all four players see the same in-game cutscene on their own screen.*
+
 ## What this is
 
 This repository contains **patches, an installer, documentation and the Windows release packaging** for the PC
@@ -338,7 +342,7 @@ More detail: [docs/INSTALL.md](docs/INSTALL.md) · [docs/PLAYING.md](docs/PLAYIN
 Rayman-Co-Op.bat   Windows setup/play wizard entry point (double-click)
 scripts/     install.sh, Windows wizard (PowerShell + WSL helpers), first-time WSL bootstrap and the release packager
 patches/     the two patches applied to the upstream runtime
-assets/      icon, banner, social preview and screenshot
+assets/      icon, banner, social preview and screenshots
 docs/        install, playing, port forwarding and Windows wizard guides
 .github/     validation, release workflow and issue templates
 ```
@@ -371,7 +375,7 @@ and publishes them to GitHub Releases. The portable Windows ZIP is built from th
 - The online menu's original Portuguese strings and layout came from that project.
 - Rayman Origins and all related characters and artwork are © Ubisoft. This is an unofficial fan project, not
   affiliated with or endorsed by Ubisoft.
-- No game code, executables or playable game data are distributed here. The icon and screenshot are documentation
+- No game code, executables or playable game data are distributed here. The icon and screenshots are documentation
   assets; you still need your own copy of the game.
 
 [MIT](LICENSE) for the installer, documentation and original changes in this repository.
