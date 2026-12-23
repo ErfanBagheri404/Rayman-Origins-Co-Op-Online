@@ -18,9 +18,9 @@ a polished English online menu, a more resilient netplay session, and a **prebui
 
 ![The online co-op menu, opened with F2 in game](assets/screenshot-menu.png)
 
-![The same in-game cutscene on all four players' screens in a four-player online session](assets/screenshot-four-players.png)
+![All four players in the same level in a four-player online session](assets/screenshot-four-players.png)
 
-*Four-player online session — all four players see the same in-game cutscene on their own screen.*
+*Four-player online session — all four players start the same level on their own screen.*
 
 ## What this is
 
